@@ -16,7 +16,7 @@ once there is an attack we get logs/attacks.json where all attacks will be store
 <img width="1565" height="866" alt="attackjson" src="https://github.com/user-attachments/assets/c033adad-552c-460f-b141-6cc9f2ece9f2" />
 
 # GeoIP
-get_loc(ip) in lapot.py -if ip starts with 127.,192.168.,10. - returns local/kali,else it calls http://ip-api.com/json/{ip} 
+get_loc(ip) in lapot.py -if ip starts with 127.,192.168.,10. - returns local/kali,else it calls `http://ip-api.com/json/{ip}` 
 
 # Discord Module
 alerts.py is a separated module imported by lapot.py loads DISCORD_HOOK from .env .alert() builds a discord embed which i had to make it a list rather than a dictionary and use payload as the dictionary containing the embeds
@@ -26,7 +26,8 @@ payload={
          { ....
             }]}
 ```
-join[Discord Hivenode server](https://discord.gg/Ypa6BRa86)
+
+join[Discord Hivenode server](https://discord.com/channels/1562412024867065908/1562456334891491402)
 
 # Dashboard
  dash.ts fetches logs/attacks.json every 2s,parses,reverses so the latest becomes the newest .
@@ -39,7 +40,8 @@ join[Discord Hivenode server](https://discord.gg/Ypa6BRa86)
 * Html/css
 * Discord Webhooks 
 * ip-api.com -for GeoIp API. 
-* paramiko -ssh server simulation(Transport,serverimterface,RSAkey) i used illustrations that are on ![server_demo.py](https://github.com/paramiko/paramiko/blob/main/demos/demo_server.py).
+* paramiko -ssh server simulation(Transport,serverimterface,RSAkey) i used illustrations that are on ![server_demo.py](https://github.com/paramiko/paramiko/blob/main/paramiko/server.py).
+
 
 # Security
 * host.key -should be included on .gitignore
@@ -71,6 +73,7 @@ in which you can change or perform a brute force after some modifications
 <img width="1920" height="948" alt="hivedash" src="https://github.com/user-attachments/assets/b65cda0b-93f3-47c6-810b-45c5afc6ae86" />
 
 ## Discord
+
 <img width="1920" height="805" alt="discordhiveattacks" src="https://github.com/user-attachments/assets/d7099bc9-490f-413b-95b5-dfc0406ad0fa" />
 
 
