@@ -22,9 +22,9 @@ async function load(): Promise<void>{
                 const jdata:Attack=JSON.parse(line);
                 dash +=`
                 <div class="log-entry">
-                 <span class="ip>[${jdata.timestamp}]${jdata.ip}</span>
-                 <span class="loc">location-(${jdata.location})</span>
-                 <span class="cred">username-${jdata.username}: password-${jdata.password}</span>
+                 <span class="ip">[${jdata.timestamp}]${jdata.ip}</span>
+                 <span class="loc">location :(${jdata.location})</span>
+                 <span class="cred">username :${jdata.username}| password:${jdata.password}</span>
                 </div>
                 `
             }catch{}
