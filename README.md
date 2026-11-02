@@ -1,14 +1,78 @@
-# Hive
-ssh honeypot
-low-interaction SSH honeypot built with paramiko
+## Hivenode
+low-interaction SSH honeypot built with paramiko.It captures brute-force attacks ,logs with GeoIp,alerts via discord and a dashboard.
 
-**Captures :** IP,username,password,time and stores in a json file
+# ServerInterface.
+ We subclass paramiko.ServerInterface:
+* get_allowed_auths() -returns password only,forces attacker to send password    
+* check_auth_password(username,password) -logs ip,location,username,password to logs/attacks.json 
+* check_channel_request() -accepts session to keep attacker active
 
-## How to run
-pip3 install -r requirements.txt
-python3 lapot.py
+# Logging
+once there is an attack we get logs/attacks.json where all attacks will be stored
+```
+{"time": "2026-10-21 11:33:24", "ip": "127....", "location": "local /kali", "username": "root", "password": "password123"}
+``` 
 
-Test: ssh -p 2222 root@127.0.0.1
+<img width="1565" height="866" alt="attackjson" src="https://github.com/user-attachments/assets/c033adad-552c-460f-b141-6cc9f2ece9f2" />
 
-## Logs
-logs/attacks.json shows attacker attempts
+# GeoIP
+get_loc(ip) in lapot.py -if ip starts with 127.,192.168.,10. - returns local/kali,else it calls http://ip-api.com/json/{ip} 
+
+# Discord Module
+alerts.py is a separated module imported by lapot.py loads DISCORD_HOOK from .env .alert() builds a discord embed which i had to make it a list rather than a dictionary and use payload as the dictionary containing the embeds
+```
+payload={
+        "embeds":[
+         { ....
+            }]}
+```
+join[Discord Hivenode server](https://discord.gg/Ypa6BRa86)
+
+# Dashboard
+ dash.ts fetches logs/attacks.json every 2s,parses,reverses so the latest becomes the newest .
+
+<img width="1920" height="858" alt="hive-dash" src="https://github.com/user-attachments/assets/d30f4c8b-83c9-4e50-acd6-e66816c973de" />
+
+# Tools used
+* python 
+* Typescript 
+* Html/css
+* Discord Webhooks 
+* ip-api.com -for GeoIp API. 
+* paramiko -ssh server simulation(Transport,serverimterface,RSAkey) i used illustrations that are on ![server_demo.py](https://github.com/paramiko/paramiko/blob/main/demos/demo_server.py).
+
+# Security
+* host.key -should be included on .gitignore
+
+## To run
+<!--
+```bash
+git clone https://github.com/migz-0day/hivenode.git
+cd hivenode
+pip install -r requirements.txt
+npm install -g typescript
+tsc
+
+python3 lapot.py #Terminal 1             
+python3 -m http.server 8000 #Terminal 2 
+ssh test@127.0.0.1 -p 2222 #Terminal 3   
+```
+     or
+```bash
+python3 lapot.py #Terminal 1
+python3 attack.py #Terminal 2
+```     
+attack.py performs an attack with the following 
+```
+127.0.0.1',port=2222,username='root',password='password123
+``` -->
+in which you can change or perform a brute force after some modifications
+
+<img width="1920" height="948" alt="hivedash" src="https://github.com/user-attachments/assets/b65cda0b-93f3-47c6-810b-45c5afc6ae86" />
+
+## Discord
+<img width="1920" height="805" alt="discordhiveattacks" src="https://github.com/user-attachments/assets/d7099bc9-490f-413b-95b5-dfc0406ad0fa" />
+
+
+
+

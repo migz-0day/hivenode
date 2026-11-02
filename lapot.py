@@ -12,6 +12,7 @@ import socket,threading,json,time,os
 from datetime import datetime
 import paramiko 
 import requests
+from alert import alert
 
 HOST ="0.0.0.0"
 PORT =2222
@@ -37,7 +38,7 @@ def get_loc(ip):
     except:
         return "Unknown"
 
-def log_attack(ip,username,password):
+def log_attack(ip,username,password,location):
     entry ={"time":datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "ip":ip,
             "location":get_loc(ip),
@@ -48,6 +49,8 @@ def log_attack(ip,username,password):
     with open(LOG_FILE,"a") as f:
         f.write(json.dumps(entry) +"\n")
     print(f"[LOGGED] {ip}({entry['location']}) tried {username}:{password}")
+    location=get_loc(ip)
+    alert(ip,location,username,password)
 
 class hiveServer(paramiko.ServerInterface):
     def __init__(self, client_ip):
@@ -58,7 +61,8 @@ class hiveServer(paramiko.ServerInterface):
         return paramiko.OPEN_SUCCEEDED if kind == "session" else paramiko.OPEN_FAILED_ADMINISTRATIVELY_PROHIBITED
     
     def check_auth_password(self,username,password):
-        log_attack(self.client_ip,username,password)
+        location=get_loc(self.client_ip)
+        log_attack(self.client_ip,username,password,location)
         return paramiko.AUTH_FAILED
 
     def get_allowed_auths(self,username):

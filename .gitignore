@@ -10,12 +10,11 @@ node_modules/
 .DS_Store
 *.log
 bug.py
-alert.py
 pot/
 dist/
 src/*.json
 src/*.js.map
-
+brute_attack.py
 
 
 
