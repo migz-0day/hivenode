@@ -27,7 +27,7 @@ payload={
             }]}
 ```
 
-join[Discord Hivenode server](https://discord.com/channels/1562412024867065908/1562456334891491402)
+join[Discord Hivenode server](https://discord.gg/qPvxb6T8w)
 
 # Dashboard
  dash.ts fetches logs/attacks.json every 2s,parses,reverses so the latest becomes the newest .
