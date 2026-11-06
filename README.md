@@ -27,7 +27,7 @@ payload={
             }]}
 ```
 
-join[Discord Hivenode server](https://discord.gg/qPvxb6T8w)
+join [Discord Hivenode server](https://discord.gg/qPvxb6T8w)
 
 # Dashboard
  dash.ts fetches logs/attacks.json every 2s,parses,reverses so the latest becomes the newest .
@@ -40,7 +40,7 @@ join[Discord Hivenode server](https://discord.gg/qPvxb6T8w)
 * Html/css
 * Discord Webhooks 
 * ip-api.com -for GeoIp API. 
-* paramiko -ssh server simulation(Transport,serverimterface,RSAkey) i used illustrations that are on ![server_demo.py](https://github.com/paramiko/paramiko/blob/main/paramiko/server.py).
+* paramiko -ssh server simulation(Transport,serverimterface,RSAkey) i used illustrations that are on ![server.py](https://github.com/paramiko/paramiko/blob/main/paramiko/server.py) by paramiko.
 
 
 # Security

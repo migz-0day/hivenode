@@ -3,7 +3,7 @@ logs/
 __pycache__/
 .venv/
 venv
-*.json
+attacks.json
 node_modules/
 *.env
 .env*
