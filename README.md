@@ -1,6 +1,14 @@
 ## Hivenode
 low-interaction SSH honeypot built with paramiko.It captures brute-force attacks ,logs with GeoIp,alerts via discord and a dashboard.
 
+# Tools used
+* python 
+* Typescript 
+* Html/css
+* Discord Webhooks 
+* ip-api.com -for GeoIp API. 
+* paramiko -ssh server simulation(Transport,serverimterface,RSAkey) i used illustrations that are on ![server.py](https://github.com/paramiko/paramiko/blob/main/paramiko/server.py) by paramiko.
+
 # ServerInterface.
  We subclass paramiko.ServerInterface:
 * get_allowed_auths() -returns password only,forces attacker to send password    
@@ -9,7 +17,7 @@ low-interaction SSH honeypot built with paramiko.It captures brute-force attacks
 
 # Logging
 once there is an attack we get logs/attacks.json where all attacks will be stored
-```
+```json:attacks.json
 {"time": "2026-10-21 11:33:24", "ip": "127....", "location": "local /kali", "username": "root", "password": "password123"}
 ``` 
 
@@ -19,35 +27,27 @@ once there is an attack we get logs/attacks.json where all attacks will be store
 get_loc(ip) in lapot.py -if ip starts with 127.,192.168.,10. - returns local/kali,else it calls `http://ip-api.com/json/{ip}` 
 
 # Discord Module
-alerts.py is a separated module imported by lapot.py loads DISCORD_HOOK from .env .alert() builds a discord embed which i had to make it a list rather than a dictionary and use payload as the dictionary containing the embeds
-```
+alerts.py is a separated module imported by lapot.py loads DISCORD_HOOK from .env .alert() builds a discord embed which i had to make it a list rather than a dictionary and use payload as the dictionary containing the embeds because it kept on failing on the original
+```python:alert.py
 payload={
         "embeds":[
          { ....
             }]}
 ```
 
-join [Discord Hivenode server](https://discord.gg/qPvxb6T8w)
+join  [Discord Hivenode server](https://discord.gg/qPvxb6T8w)
 
 # Dashboard
  dash.ts fetches logs/attacks.json every 2s,parses,reverses so the latest becomes the newest .
 
 <img width="1920" height="858" alt="hive-dash" src="https://github.com/user-attachments/assets/d30f4c8b-83c9-4e50-acd6-e66816c973de" />
 
-# Tools used
-* python 
-* Typescript 
-* Html/css
-* Discord Webhooks 
-* ip-api.com -for GeoIp API. 
-* paramiko -ssh server simulation(Transport,serverimterface,RSAkey) i used illustrations that are on ![server.py](https://github.com/paramiko/paramiko/blob/main/paramiko/server.py) by paramiko.
-
 
 # Security
-* host.key -should be included on .gitignore
+[!WARNING]
+ host.key -should be included in .gitignore
 
 ## To run
-<!--
 ```bash
 git clone https://github.com/migz-0day/hivenode.git
 cd hivenode
@@ -65,9 +65,9 @@ python3 lapot.py #Terminal 1
 python3 attack.py #Terminal 2
 ```     
 attack.py performs an attack with the following 
-```
+```python:attack.py
 127.0.0.1',port=2222,username='root',password='password123
-``` -->
+``` 
 in which you can change or perform a brute force after some modifications
 
 <img width="1920" height="948" alt="hivedash" src="https://github.com/user-attachments/assets/b65cda0b-93f3-47c6-810b-45c5afc6ae86" />
