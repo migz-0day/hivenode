@@ -5,7 +5,7 @@ low-interaction SSH honeypot built with paramiko.It captures brute-force attacks
 * python 
 * Typescript 
 * Html/css
-* Discord Webhooks 
+* Discord Webhooks .join  [Discord Hivenode server](https://discord.gg/qPvxb6T8w)
 * ip-api.com -for GeoIp API. 
 * paramiko -ssh server simulation(Transport,serverimterface,RSAkey) i used illustrations that are on ![server.py](https://github.com/paramiko/paramiko/blob/main/paramiko/server.py) by paramiko.
 
@@ -35,7 +35,7 @@ payload={
             }]}
 ```
 
-join  [Discord Hivenode server](https://discord.gg/qPvxb6T8w)
+join  [Discord Hivenode server](https://discord.gg/qPvxb6T8w).The attacks are just simulations
 
 # Dashboard
  dash.ts fetches logs/attacks.json every 2s,parses,reverses so the latest becomes the newest .
@@ -54,12 +54,15 @@ cd hivenode
 pip install -r requirements.txt
 npm install -g typescript
 tsc
-
+```
+```bash
 python3 lapot.py #Terminal 1             
 python3 -m http.server 8000 #Terminal 2 
 ssh test@127.0.0.1 -p 2222 #Terminal 3   
 ```
+
      or
+
 ```bash
 python3 lapot.py #Terminal 1
 python3 attack.py #Terminal 2
