@@ -11,6 +11,7 @@ WEBHOOK=os.getenv("DISCORD_HOOK")
 def alert(ip,location,username,password):
     if not WEBHOOK:
         print("[!]No webhook in .env")
+        return
 
     payload={
         "embeds":[

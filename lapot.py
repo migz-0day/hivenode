@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Hivenode V5
+Hivenode V 1.6.0
 you can run python test_attack.py which automates the attack with the user name root and password
 password123 which you can change to any of your choice 
 
@@ -13,6 +13,7 @@ from datetime import datetime
 import paramiko 
 import requests
 from alert import alert
+import shell 
 
 HOST ="0.0.0.0"
 PORT =2222
@@ -21,6 +22,9 @@ KEY_FILE ="host.key"
 
 banned_ips ={}
 attempts ={}
+attack_hist = {}
+lock =threading.Lock()
+THRESHOLD = 56
 
 if os.path.exists(KEY_FILE):
     HOST_KEY =paramiko.RSAKey(filename=KEY_FILE)
@@ -46,27 +50,47 @@ def log_attack(ip,username,password,location):
             "password":password
             }
     os.makedirs("logs",exist_ok=True)
-    with open(LOG_FILE,"a") as f:
-        f.write(json.dumps(entry) +"\n")
-    print(f"[LOGGED] {ip}({entry['location']}) tried {username}:{password}")
-    location=get_loc(ip)
-    alert(ip,location,username,password)
+    with lock:
+        attack_hist.setdefault(ip,[]).append(entry)
+        attempts[ip] = attempts.get(ip,0) + 1
+        current_count = attempts[ip]
+
+        with open(LOG_FILE,"a") as f:
+            f.write(json.dumps(entry) +"\n")
+        print(f"[LOGGED] {ip}({entry['location']}) tried {username}:{password}")
+        location=get_loc(ip)
+        alert(ip,location,username,password)
+        return current_count
 
 class hiveServer(paramiko.ServerInterface):
     def __init__(self, client_ip):
         self.client_ip = client_ip
         self.event=threading.Event()
+        self.username = ""
 
     def check_channel_request(self,kind,chanid):
         return paramiko.OPEN_SUCCEEDED if kind == "session" else paramiko.OPEN_FAILED_ADMINISTRATIVELY_PROHIBITED
     
     def check_auth_password(self,username,password):
         location=get_loc(self.client_ip)
-        log_attack(self.client_ip,username,password,location)
-        return paramiko.AUTH_FAILED
+        count = log_attack(self.client_ip,username,password,location)
+
+        if count >= THRESHOLD:
+            print(F"[SHELL] {self.client_ip} reached 50 openning fake shell")
+            return paramiko.AUTH_SUCCESSFUL
+        else:
+            return paramiko.AUTH_FAILED    
 
     def get_allowed_auths(self,username):
         return "password"
+
+    def check_channel_shell_request(self, channel):
+        self.event.set()
+        return True
+        #return super().check_channel_shell_request(channel)
+    def check_channel_pty_request(self, channel, term, width, height, pixelwidth, pixelheight, modes):
+        return True
+        #return super().check_channel_pty_request(channel, term, width, height, pixelwidth, pixelheight, modes)
 
 def handle_client(client_socket,client_ip):
     ip=client_ip[0]
@@ -76,9 +100,15 @@ def handle_client(client_socket,client_ip):
         server= hiveServer(client_ip)
         transport.start_server(server=server)
         channel= transport.accept(20)
-        if channel:
-            while transport.is_active():
-                time.sleep(0.5)
+        if not channel:
+            return
+            
+         #   while transport.is_active():
+          #      time.sleep(0.5)
+       
+        server.event.wait(10)
+        shell.fake_shell(channel,ip,attack_hist.get(ip,[]))
+        
     except Exception as e:
         print(f"[!]Error {ip}:{e}")
     finally:

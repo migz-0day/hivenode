@@ -1,5 +1,13 @@
 ## Hivenode
-low-interaction SSH honeypot built with paramiko.It captures brute-force attacks ,logs with GeoIp,alerts via discord and a dashboard.
+Medium-interaction SSH honeypot built with paramiko.It captures brute-force attacks ,logs with GeoIp,alerts via discord and a dashboard.
+
+![NOTE]          
+It used to be low-interaction now its medium due to the shell module added.In lapot.py you can change THRESHHOLD at line 27 
+```python
+THRESHOLD = 56
+```
+meaning at 56  attempts a fake shell is open on the attacker side.But there is an issue at 56 when performing a brute force attack the shell will fail to open,so change the THRESHOLD to 2 and try to login `ssh test@127.0.0.1 -p 2222 ` enter first and second password and the shell will open.Its a fake shell but commands like cd,ls,cat,head can work so you can try to find the permission.txt file and open it.The shell also has some minor issues. 
+
 
 # Tools used
 * python 
