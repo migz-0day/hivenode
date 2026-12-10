@@ -1,7 +1,7 @@
 ## Hivenode
 Medium-interaction SSH honeypot built with paramiko.It captures brute-force attacks ,logs with GeoIp,alerts via discord and a dashboard.
 
-![NOTE]          
+>[!NOTE]          
 It used to be low-interaction now its medium due to the shell module added.In lapot.py you can change THRESHHOLD at line 27 
 ```python
 THRESHOLD = 56
@@ -50,9 +50,11 @@ join  [Discord Hivenode server](https://discord.gg/ucAQrZgMd).The attacks are ju
 
 <img width="1920" height="858" alt="hive-dash" src="https://github.com/user-attachments/assets/d30f4c8b-83c9-4e50-acd6-e66816c973de" />
 
+** now with user friendly dashboard **
+[dash2](./assets/dash2.png)
 
 # Security
-[!WARNING]
+>[!WARNING]
  host.key -should be included in .gitignore
 
 ## To run

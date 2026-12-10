@@ -21,12 +21,12 @@ async function load(): Promise<void>{
             try{
                 const jdata:Attack=JSON.parse(line);
                 dash +=`
-                <div class="log-entry">
-                 <span class="ip">[${jdata.time}] ${jdata.ip}</span>
-                 <span class="loc">location :(${jdata.location})</span>
-                 <span class="cred">username :${jdata.username}| password:${jdata.password}</span>
-                </div>
-                `
+                <tr class="log-entry">
+                 <td class="ip">[${jdata.time}]</td><td class="ip"> ${jdata.ip}</td>
+                 <td class="loc"> :(${jdata.location})</td>
+                 <td class="cred"> :${jdata.username} | ${jdata.password}</td>
+                </tr>
+                `//span
             }catch{
                 //board.textContent= "EEEEERRRRRROOOOORRRRRR"
             }
@@ -38,7 +38,3 @@ async function load(): Promise<void>{
 }
 load();
 setInterval(load,2000);
-
-
-
-

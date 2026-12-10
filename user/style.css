@@ -25,3 +25,8 @@ h2{
 .cred{
     color: #ff4444;
 }
+
+th, td {
+    border: 1px solid #3c643c;
+    padding: 10px;
+}
